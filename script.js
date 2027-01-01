@@ -258,9 +258,52 @@
       var built = buildMessage();
       if (!built) { showError("Please fill your name, email/phone and project details."); return; }
       showError("");
-      var subject = "New project enquiry — " + built.service + " (" + built.name + ")";
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(built.body);
+      var data = new FormData(form);
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      fetch("https://formsubmit.co/ajax/" + EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: built.name,
+          reply_to: (data.get("reach") || "").toString().trim(),
+          service: built.service,
+          budget: (data.get("budget") || "").toString().trim(),
+          timeline: (data.get("timeline") || "").toString().trim(),
+          message: (data.get("message") || "").toString().trim(),
+          _subject: "New project enquiry — " + built.service + " (" + built.name + ")",
+          _template: "table",
+          _captcha: "false",
+          _honey: (data.get("_honey") || "").toString()
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (json) {
+          if (!res.ok || json.success === "false" || json.success === false) {
+            throw new Error(json.message || "Send failed");
+          }
+          form.hidden = true;
+          var success = document.getElementById("formSuccess");
+          var successText = document.getElementById("successText");
+          if (successText) successText.textContent = "Thank you, " + built.name + "! We have received your " + built.service + " enquiry and will reply soon. For anything urgent, message us on WhatsApp.";
+          if (success) { success.hidden = false; success.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        });
+      }).catch(function () {
+        showError("Sorry, the enquiry could not be sent right now. Please try again, or message us on WhatsApp: +880 1601-788848.");
+      }).finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      });
     });
+    var sendAnother = document.getElementById("sendAnother");
+    if (sendAnother) {
+      sendAnother.addEventListener("click", function () {
+        form.reset();
+        form.hidden = false;
+        document.getElementById("formSuccess").hidden = true;
+      });
+    }
     var copyBtn = document.getElementById("copyBtn");
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {

@@ -97,11 +97,21 @@
             </select>
           </label>
           <label>Tell us about your project *<textarea name="message" rows="4" required placeholder="Your business, what you need, and any deadline…"></textarea></label>
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="form-error" id="formError" role="alert" hidden></p>
           <button type="submit" class="btn btn-primary btn-block">Send Project Enquiry ↗</button>
           <button type="button" class="btn btn-outline btn-block" id="copyBtn">Copy Message for Messenger</button>
-          <p class="form-note">Submitting opens your email app, ready to send to info.cre8iveweb@gmail.com. No spam, ever.</p>
+          <p class="form-note">Submit here on the website — your enquiry goes straight to our inbox at info.cre8iveweb@gmail.com. No spam, ever.</p>
         </form>
+        <div class="form-success" id="formSuccess" hidden>
+          <span class="success-icon" aria-hidden="true">✓</span>
+          <h3>Thank you! Your enquiry has been submitted.</h3>
+          <p id="successText">We have received your message and will reply soon. For anything urgent, message us on WhatsApp.</p>
+          <div class="success-actions">
+            <a class="btn btn-primary" href="https://wa.me/8801601788848" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <button type="button" class="btn btn-outline" id="sendAnother">Send Another Enquiry</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
