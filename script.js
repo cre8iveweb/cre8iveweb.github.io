@@ -254,48 +254,32 @@
   function showError(msg) { if (errorBox) { errorBox.textContent = msg; errorBox.hidden = !msg; } }
   if (form) {
     form.addEventListener("submit", function (e) {
-      e.preventDefault();
       var built = buildMessage();
-      if (!built) { showError("Please fill your name, email/phone and project details."); return; }
+      if (!built) {
+        e.preventDefault();
+        showError("Please fill your name, email/phone and project details.");
+        return;
+      }
       showError("");
-      var data = new FormData(form);
+      var subjectField = document.getElementById("formSubject");
+      if (subjectField) subjectField.value = "New project enquiry — " + built.service + " (" + built.name + ")";
+      try { sessionStorage.setItem("cre8iveweb-enquiry-name", built.name); } catch (err) {}
       var submitBtn = form.querySelector('button[type="submit"]');
-      var originalText = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending…";
-      fetch("https://formsubmit.co/ajax/" + EMAIL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          name: built.name,
-          reply_to: (data.get("reach") || "").toString().trim(),
-          service: built.service,
-          budget: (data.get("budget") || "").toString().trim(),
-          timeline: (data.get("timeline") || "").toString().trim(),
-          message: (data.get("message") || "").toString().trim(),
-          _subject: "New project enquiry — " + built.service + " (" + built.name + ")",
-          _template: "table",
-          _captcha: "false",
-          _honey: (data.get("_honey") || "").toString()
-        })
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (json) {
-          if (!res.ok || json.success === "false" || json.success === false) {
-            throw new Error(json.message || "Send failed");
-          }
-          form.hidden = true;
-          var success = document.getElementById("formSuccess");
-          var successText = document.getElementById("successText");
-          if (successText) successText.textContent = "Thank you, " + built.name + "! We have received your " + built.service + " enquiry and will reply soon. For anything urgent, message us on WhatsApp.";
-          if (success) { success.hidden = false; success.scrollIntoView({ behavior: "smooth", block: "center" }); }
-        });
-      }).catch(function () {
-        showError("Sorry, the enquiry could not be sent right now. Please try again, or message us on WhatsApp: +880 1601-788848.");
-      }).finally(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-      });
+      // Native POST to FormSubmit: mail goes straight to info.cre8iveweb@gmail.com,
+      // then FormSubmit returns the visitor to contact.html?submitted=1 for confirmation.
     });
+    if (window.location.search.indexOf("submitted=1") !== -1) {
+      form.hidden = true;
+      var success = document.getElementById("formSuccess");
+      var successText = document.getElementById("successText");
+      var savedName = "";
+      try { savedName = sessionStorage.getItem("cre8iveweb-enquiry-name") || ""; } catch (err) {}
+      if (successText && savedName) successText.textContent = "Thank you, " + savedName + "! We have received your enquiry and will reply soon. For anything urgent, message us on WhatsApp.";
+      if (success) success.hidden = false;
+      if (window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
+    }
     var sendAnother = document.getElementById("sendAnother");
     if (sendAnother) {
       sendAnother.addEventListener("click", function () {

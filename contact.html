@@ -60,7 +60,7 @@
             <li><span>Studio</span><strong>Dhaka, Bangladesh · Working worldwide</strong></li>
           </ul>
         </div>
-        <form class="contact-form reveal" id="contactForm" novalidate>
+        <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/info.cre8iveweb@gmail.com" method="POST">
           <div class="form-row">
             <label>Your name *<input type="text" name="name" required placeholder="e.g. Rahim Uddin" autocomplete="name" /></label>
             <label>Email or phone *<input type="text" name="reach" required placeholder="How should we reply?" autocomplete="email" /></label>
@@ -97,6 +97,10 @@
             </select>
           </label>
           <label>Tell us about your project *<textarea name="message" rows="4" required placeholder="Your business, what you need, and any deadline…"></textarea></label>
+          <input type="hidden" name="_next" value="https://cre8iveweb.github.io/contact.html?submitted=1" />
+          <input type="hidden" name="_subject" id="formSubject" value="New project enquiry — Cre8iveWeb website" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
           <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p class="form-error" id="formError" role="alert" hidden></p>
           <button type="submit" class="btn btn-primary btn-block">Send Project Enquiry ↗</button>
