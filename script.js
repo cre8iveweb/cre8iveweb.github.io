@@ -254,21 +254,36 @@
   function showError(msg) { if (errorBox) { errorBox.textContent = msg; errorBox.hidden = !msg; } }
   if (form) {
     form.addEventListener("submit", function (e) {
+      e.preventDefault();
       var built = buildMessage();
       if (!built) {
-        e.preventDefault();
         showError("Please fill your name, email/phone and project details.");
         return;
       }
       showError("");
       var subjectField = document.getElementById("formSubject");
       if (subjectField) subjectField.value = "New project enquiry — " + built.service + " (" + built.name + ")";
-      try { sessionStorage.setItem("cre8iveweb-enquiry-name", built.name); } catch (err) {}
       var submitBtn = form.querySelector('button[type="submit"]');
+      var originalText = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending…";
-      // Native POST to FormSubmit: mail goes straight to info.cre8iveweb@gmail.com,
-      // then FormSubmit returns the visitor to contact.html?submitted=1 for confirmation.
+      // Direct submit to our Google Apps Script endpoint: mail goes straight to
+      // info.cre8iveweb@gmail.com and the visitor stays on this page.
+      fetch(form.action, { method: "POST", mode: "no-cors", body: new FormData(form) })
+        .then(function () {
+          form.hidden = true;
+          var success = document.getElementById("formSuccess");
+          var successText = document.getElementById("successText");
+          if (successText) successText.textContent = "Thank you, " + built.name + "! We have received your " + built.service + " enquiry and will reply soon. For anything urgent, message us on WhatsApp.";
+          if (success) { success.hidden = false; success.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        })
+        .catch(function () {
+          showError("Sorry, the enquiry could not be sent right now. Please try again, or message us on WhatsApp: +880 1601-788848.");
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        });
     });
     if (window.location.search.indexOf("submitted=1") !== -1) {
       form.hidden = true;
