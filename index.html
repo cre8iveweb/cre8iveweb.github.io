@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cre8iveWeb | Web, Branding &amp; Marketing Agency in Dhaka</title>
-<meta name="description" content="Cre8iveWeb is a Dhaka-based digital agency crafting premium websites, brand identities, marketing campaigns and SEO growth for ambitious businesses. Creative Ideas, Powerful Results." />
+<meta name="description" content="Cre8iveWeb is a Dhaka-based digital agency crafting premium websites, brand identities, marketing campaigns and SEO growth. Creative Ideas, Powerful Results." />
 <meta name="keywords" content="web design Bangladesh, branding agency Dhaka, digital marketing, SEO, logo design, Cre8iveWeb" />
 <meta name="author" content="Cre8iveWeb" />
 <meta name="robots" content="index, follow" />
@@ -16,7 +16,8 @@
 <meta property="og:description" content="Premium websites, branding, marketing and SEO — designed in Dhaka, delivered worldwide." />
 <meta property="og:url" content="https://cre8iveweb.github.io/" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<meta property="og:image" content="https://cre8iveweb.github.io/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -28,27 +29,21 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
-
 <header class="site-header" id="top">
   <div class="container nav-wrap">
-    <a class="logo" href="#top" aria-label="Cre8iveWeb home">
-      <span class="logo-mark" aria-hidden="true">CW<i></i></span>
+    <a class="logo" href="index.html" aria-label="Cre8iveWeb home">
+      <img class="logo-img" src="logo.png" alt="Cre8iveWeb logo" width="48" height="48" />
       <span class="logo-word">Cre<em>8</em>iveWeb<small>Innovate With Us</small></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#services">Services</a>
-      <a href="#studio">Studio</a>
-      <a href="#process">Process</a>
-      <a href="#insights">Insights</a>
-      <a href="#contact" class="nav-cta">Start a Project <span aria-hidden="true">↗</span></a>
+      <a href="index.html" class="active">Home</a><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="studio.html">Studio</a>
+      <a href="contact.html" class="nav-cta">Start a Project <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
   </div>
 </header>
-
 <main id="main">
-  <!-- HERO -->
+<!-- HERO -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid-lines"></div></div>
     <div class="container">
@@ -65,8 +60,8 @@
         <div class="hero-copy reveal">
           <p>Creative Ideas, Powerful Results. Cre8iveWeb partners with ambitious businesses to build premium websites, identities and campaigns that turn attention into customers.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Start a Project <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="#projects">Explore Projects</a>
+            <a class="btn btn-primary" href="contact.html">Start a Project <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="projects.html">Explore Projects</a>
           </div>
           <ul class="hero-meta">
             <li><strong>Web</strong><span>Design &amp; Development</span></li>
@@ -92,7 +87,7 @@
             <div class="phone-row"><span></span><span></span></div>
           </div>
           <div class="shot shot-brand">
-            <span class="brand-cw">CW</span>
+            <img class="brand-cw-img" src="cw-icon.png" alt="Cre8iveWeb CW icon" />
             <p>Brand Identity<br/><small>Logo · Colour · Type</small></p>
           </div>
           <div class="shot-badge">✦ Premium UI<br/><small>Mobile-first · Fast · SEO-ready</small></div>
@@ -113,10 +108,10 @@
         <p class="section-lead">Real projects, real deliverables — from web apps and e-commerce stores to brand identities and campaigns. Tap any project to see the story behind it.</p>
       </div>
       <div class="filter-row reveal" role="tablist" aria-label="Filter projects" id="projectFilters"></div>
-      <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+      <div class="project-grid" id="projectGrid" data-limit="3" aria-live="polite"></div>
       <div class="projects-cta reveal">
         <p>Have a project in mind? Your business could be our next case study.</p>
-        <a class="btn btn-dark" href="#contact">Become Our Next Project ↗</a>
+        <a class="btn btn-dark" href="projects.html">View All Projects ↗</a>
       </div>
     </div>
   </section>
@@ -135,204 +130,30 @@
     </div>
   </section>
 
-  <!-- STUDIO -->
-  <section class="section studio" id="studio">
-    <div class="container studio-grid">
-      <div class="studio-visual reveal" aria-hidden="true">
-        <div class="studio-monogram">CW<span></span></div>
-        <p class="studio-tag">Innovate<br/>With Us</p>
-        <div class="studio-chip chip-a">Dhaka → Worldwide</div>
-        <div class="studio-chip chip-b">Design · Build · Grow</div>
-      </div>
-      <div class="studio-copy reveal">
-        <p class="eyebrow dark">03 — The Studio</p>
-        <h2>A small studio with <em class="serif grad">big-agency</em> standards</h2>
-        <p class="lead">Cre8iveWeb is a Dhaka-based digital agency led by <strong>Kazal Mahi</strong>, Founder &amp; Lead Designer. We believe great design is not decoration — it is how customers decide whether to trust you.</p>
-        <p>That is why every project starts with your business goal, not a template. Strategy first, then design, then build — with clear communication at every step and support long after launch.</p>
-        <ul class="principles">
-          <li><strong>Business-first</strong><span>Design decisions tied to enquiries and sales, not trends.</span></li>
-          <li><strong>Clear &amp; friendly</strong><span>Simple language, regular updates, no technical confusion.</span></li>
-          <li><strong>Built to last</strong><span>Fast, responsive, SEO-ready — and easy to grow later.</span></li>
-          <li><strong>Here after launch</strong><span>Updates, campaigns and improvements whenever you need us.</span></li>
-        </ul>
-        <div class="founder">
-          <span class="founder-avatar" aria-hidden="true">KM</span>
-          <div><strong>Kazal Mahi</strong><span>Founder &amp; Lead Designer, Cre8iveWeb</span></div>
-          <a href="https://www.facebook.com/cre8iveweb/" target="_blank" rel="noopener">Follow the studio ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section process" id="process">
-    <div class="container process-grid">
-      <div class="process-sticky reveal">
-        <p class="eyebrow dark">04 — Process</p>
-        <h2>From first call to <em class="serif grad">launch day</em></h2>
-        <p class="section-lead">A proven, friendly process — you always know what happens next, and what we need from you.</p>
-        <a class="btn btn-dark" href="#contact">Book a Free Consultation</a>
-      </div>
-      <ol class="steps">
-        <li class="step reveal"><b>01</b><div><h3>Discover</h3><p>We learn your business, audience and goals, then propose the best-fit solution with a clear quote — free.</p><span>You share: goals, examples you like</span></div></li>
-        <li class="step reveal"><b>02</b><div><h3>Design</h3><p>First design direction in your brand style — homepage, identity or campaign concept for your feedback.</p><span>You review: look, feel, message</span></div></li>
-        <li class="step reveal"><b>03</b><div><h3>Develop</h3><p>We build it properly: responsive, fast, SEO-ready, with your content placed and polished.</p><span>You check: content &amp; details</span></div></li>
-        <li class="step reveal"><b>04</b><div><h3>Launch</h3><p>Final checks, go-live, and a handover walkthrough so you know how everything works.</p><span>You get: live site + guidance</span></div></li>
-        <li class="step reveal"><b>05</b><div><h3>Grow &amp; Support</h3><p>Marketing, SEO improvements, new pages and design help — we stay in your corner.</p><span>You grow: with a team on call</span></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ENGAGEMENT -->
-  <section class="section engage">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow dark">05 — Working Together</p>
-        <h2>Choose how we <em class="serif grad">work together</em></h2>
-        <p class="section-lead">No confusing packages. Tell us your goal and we will quote clearly before any work begins.</p>
-      </div>
-      <div class="engage-grid">
-        <article class="engage-card reveal">
-          <p class="engage-tag">Launch</p>
-          <h3>Start something new</h3>
-          <p>For new businesses that need a professional presence fast.</p>
-          <ul><li>Logo &amp; brand identity</li><li>Business website</li><li>Social media starter kit</li></ul>
-          <a href="#contact" data-service="Branding & Design">Start with Launch →</a>
-        </article>
-        <article class="engage-card featured reveal">
-          <p class="engage-tag">Grow <span>Most popular</span></p>
-          <h3>Grow what you have</h3>
-          <p>For businesses ready for more customers from digital.</p>
-          <ul><li>Website redesign / e-commerce</li><li>Digital marketing campaigns</li><li>SEO &amp; growth optimisation</li></ul>
-          <a href="#contact" data-service="Digital Marketing">Start with Grow →</a>
-        </article>
-        <article class="engage-card reveal">
-          <p class="engage-tag">Partner</p>
-          <h3>Your ongoing team</h3>
-          <p>For brands that want design &amp; support on tap, every month.</p>
-          <ul><li>Monthly design support</li><li>Website maintenance</li><li>Campaigns &amp; new pages</li></ul>
-          <a href="#contact" data-service="Maintenance & Support">Start with Partner →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSIGHTS -->
-  <section class="section insights" id="insights">
-    <div class="container">
-      <div class="section-head split reveal">
-        <div>
-          <p class="eyebrow dark">06 — Insights</p>
-          <h2>Notes from the <em class="serif grad">studio</em></h2>
-        </div>
-        <p class="section-lead">Practical ideas we share with clients — ask us about any of these on a free call.</p>
-      </div>
-      <div class="insight-grid">
-        <article class="insight-card reveal"><span>Web Design</span><h3>Why your homepage has 5 seconds to earn trust</h3><p>Visitors decide fast. Here is what a premium first screen must communicate — and what to remove.</p><a href="#contact">Discuss this →</a></article>
-        <article class="insight-card reveal"><span>Branding</span><h3>A logo is not a brand (and what is)</h3><p>Colours, type, voice and consistency — the system that makes customers recognise you everywhere.</p><a href="#contact">Discuss this →</a></article>
-        <article class="insight-card reveal"><span>Marketing</span><h3>Facebook ads that look premium, not pushy</h3><p>Creative direction, honest offers and landing pages that match the ad — the trio behind enquiries.</p><a href="#contact">Discuss this →</a></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section faq" id="faq">
-    <div class="container faq-grid">
-      <div class="reveal">
-        <p class="eyebrow dark">07 — FAQ</p>
-        <h2>Questions?<br/><em class="serif grad">Answered.</em></h2>
-        <p class="section-lead">Anything else on your mind, message us on WhatsApp — we usually reply fast.</p>
-        <a class="btn btn-dark" href="https://wa.me/8801601788848?text=Hello%20Cre8iveWeb%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp</a>
-      </div>
-      <div class="faq-list" id="faqList"></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <p class="eyebrow reveal">08 — Start a Project</p>
-      <h2 class="contact-title reveal">Let's create something<br/><em class="serif grad">great together.</em></h2>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <p class="lead">Tell us about your project and we will reply with next steps and a clear quote. Prefer chatting? WhatsApp or Messenger works too.</p>
-          <ul class="contact-list">
-            <li><span>Email</span><a href="mailto:info.cre8iveweb@gmail.com">info.cre8iveweb@gmail.com</a></li>
-            <li><span>Phone / WhatsApp</span><a href="https://wa.me/8801601788848" target="_blank" rel="noopener">+880 1601-788848</a></li>
-            <li><span>Messenger</span><a href="https://m.me/cre8iveweb" target="_blank" rel="noopener">Chat on Messenger</a></li>
-            <li><span>Facebook</span><a href="https://www.facebook.com/cre8iveweb/" target="_blank" rel="noopener">facebook.com/cre8iveweb</a></li>
-            <li><span>Studio</span><strong>Dhaka, Bangladesh · Working worldwide</strong></li>
-          </ul>
-        </div>
-        <form class="contact-form reveal" id="contactForm" novalidate>
-          <div class="form-row">
-            <label>Your name *<input type="text" name="name" required placeholder="e.g. Rahim Uddin" autocomplete="name" /></label>
-            <label>Email or phone *<input type="text" name="reach" required placeholder="How should we reply?" autocomplete="email" /></label>
-          </div>
-          <div class="form-row">
-            <label>Service you need
-              <select name="service" id="serviceSelect">
-                <option>Web Design &amp; Development</option>
-                <option>Digital Marketing</option>
-                <option>Branding &amp; Design</option>
-                <option>SEO &amp; Growth</option>
-                <option>Maintenance &amp; Support</option>
-                <option>Something else</option>
-              </select>
-            </label>
-            <label>Timeline
-              <select name="timeline">
-                <option value="">Select timeline</option>
-                <option>As soon as possible</option>
-                <option>Within 2–4 weeks</option>
-                <option>1–3 months</option>
-                <option>Just exploring</option>
-              </select>
-            </label>
-          </div>
-          <label>Project budget (optional)
-            <select name="budget">
-              <option value="">Select a range</option>
-              <option>Under ৳20,000</option>
-              <option>৳20,000 – ৳50,000</option>
-              <option>৳50,000 – ৳1,00,000</option>
-              <option>৳1,00,000+</option>
-              <option>Not sure yet — need advice</option>
-            </select>
-          </label>
-          <label>Tell us about your project *<textarea name="message" rows="4" required placeholder="Your business, what you need, and any deadline…"></textarea></label>
-          <p class="form-error" id="formError" role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary btn-block">Send Project Enquiry ↗</button>
-          <button type="button" class="btn btn-outline btn-block" id="copyBtn">Copy Message for Messenger</button>
-          <p class="form-note">Submitting opens your email app, ready to send to info.cre8iveweb@gmail.com. No spam, ever.</p>
-        </form>
-      </div>
-    </div>
-  </section>
+  <section class="section cta-band"><div class="container"><div class="projects-cta reveal">
+<p>Have a project in mind? Let's build something your customers will remember.</p>
+<a class="btn btn-dark" href="contact.html">Start a Project ↗</a></div></div></section>
 </main>
-
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">CW<i></i></span><span class="logo-word">Cre<em>8</em>iveWeb<small>Innovate With Us</small></span></a>
+        <a class="logo" href="index.html"><img class="logo-img" src="logo.png" alt="Cre8iveWeb logo" width="48" height="48" /><span class="logo-word">Cre<em>8</em>iveWeb<small>Innovate With Us</small></span></a>
         <p>Digital Agency | Web • Branding • Marketing<br/>Creative Ideas, Powerful Results.</p>
       </div>
-      <nav aria-label="Footer explore"><h3>Explore</h3><a href="#projects">Projects</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#process">Process</a><a href="#insights">Insights</a></nav>
-      <nav aria-label="Footer services"><h3>Services</h3><a href="#services">Web Design &amp; Development</a><a href="#services">Digital Marketing</a><a href="#services">Branding &amp; Design</a><a href="#services">SEO &amp; Growth</a><a href="#services">Maintenance &amp; Support</a></nav>
+      <nav aria-label="Footer explore"><h3>Explore</h3><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="studio.html">Studio</a><a href="studio.html#process">Process</a><a href="studio.html#insights">Insights</a></nav>
+      <nav aria-label="Footer services"><h3>Services</h3><a href="services.html">Web Design &amp; Development</a><a href="services.html">Digital Marketing</a><a href="services.html">Branding &amp; Design</a><a href="services.html">SEO &amp; Growth</a><a href="services.html">Maintenance &amp; Support</a></nav>
       <div class="footer-contact"><h3>Contact</h3><a href="mailto:info.cre8iveweb@gmail.com">info.cre8iveweb@gmail.com</a><a href="https://wa.me/8801601788848" target="_blank" rel="noopener">+880 1601-788848</a><a href="https://www.facebook.com/cre8iveweb/" target="_blank" rel="noopener">Facebook</a><a href="https://m.me/cre8iveweb" target="_blank" rel="noopener">Messenger</a></div>
     </div>
     <p class="footer-wordmark" aria-hidden="true">CRE8IVEWEB</p>
     <div class="footer-bottom">
       <span>© <span id="year"></span> Cre8iveWeb. All rights reserved.</span>
       <span>Dhaka, Bangladesh · Working worldwide</span>
-      <a href="#top">Back to top ↑</a>
+      <a href="index.html">Back to top ↑</a>
     </div>
   </div>
 </footer>
-
 <a class="chat-float" href="https://wa.me/8801601788848?text=Hello%20Cre8iveWeb%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Cre8iveWeb on WhatsApp">💬<span>WhatsApp us</span></a>
-
 <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
   <button class="modal-close" id="modalClose" aria-label="Close project details">×</button>
   <div class="modal-art" id="modalArt"></div>
@@ -351,7 +172,6 @@
     </div>
   </div>
 </dialog>
-
 <script src="script.js"></script>
 </body>
 </html>

@@ -97,7 +97,8 @@
     return '<div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><h4>' + p.mockTitle + '</h4><p>' + p.mockText + '</p><span class="mock-pill">View Project</span><div class="mock-lines"><span></span><span></span><span></span></div></div>';
   }
   if (grid) {
-    grid.innerHTML = PROJECTS.map(function (p, i) {
+    var limit = Number(grid.getAttribute("data-limit")) || PROJECTS.length;
+    grid.innerHTML = PROJECTS.slice(0, limit).map(function (p, i) {
       return '<button type="button" class="project-card reveal" data-cat="' + p.category + '" data-index="' + i + '" aria-haspopup="dialog">' +
         '<div class="project-art ' + p.art + '">' + mockHTML(p) + '</div>' +
         '<div class="project-meta"><span class="cat">' + p.catLabel + '</span><h3>' + p.title + '</h3><p>' + p.desc.split(".")[0] + '.</p>' +
