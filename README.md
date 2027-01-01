@@ -32,6 +32,7 @@ Plain HTML + CSS + JavaScript — no build step, no backend, no database.
   (marked with a TODO comment) using the final domain.
 
 ## Editing
+- Add/show a project: add one object to the `PROJECTS` list at the top of `script.js` (title, category, description, role, services, tags, live link). It appears in Selected Projects with filter + case-study modal automatically.
 - Change brand colors: edit `--brand` (royal blue #1D4ED8), `--brand-2` (violet #6D28D9), `--brand-3` (magenta-purple #A855F7) and `--ink` (deep navy #0B1F4B) in `styles.css` — sampled from the Facebook logo/cover.
 - Change services/text: edit `index.html` (sections are commented).
 - Add real portfolio images: replace the `.work-art` gradient blocks with `<img>` tags.
